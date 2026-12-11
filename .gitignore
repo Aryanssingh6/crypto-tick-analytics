@@ -1,0 +1,45 @@
+cat > .gitignore <<'EOF'
+.env
+.env.*
+!.env.example
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.vscode/
+.idea/
+airflow/logs/
+data/bronze/*
+data/silver/*
+data/checkpoints/*
+*.parquet
+*.log
+warehouse/target/
+warehouse/dbt_packages/
+warehouse/logs/
+warehouse/.user.yml
+.DS_Store
+Thumbs.db
+data/gold/
+quality/reports/
+*.bak
+# Environment and secrets
+*.pem
+*.key
+# Python
+.quality-venv/
+.coverage
+htmlcov/
+# Generated streaming data
+data/bronze/
+data/silver/
+data/checkpoints/
+# Airflow
+# dbt generated files
+.user.yml
+# Generated quality reports
+# Temporary backups
+spark/backup/
+# IDE and OS

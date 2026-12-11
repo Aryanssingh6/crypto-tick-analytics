@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: dim_symbol
+    description: "Cryptocurrency dimension"
+
+    columns:
+      - name: symbol
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_time
+    description: "UTC time dimension"
+
+    columns:
+      - name: window_start
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_candles_1m
+    description: "One-minute cryptocurrency analytics fact table"
+
+    columns:
+      - name: symbol
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_symbol')
+              field: symbol
+
+      - name: window_start
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_time')
+              field: window_start
+
+      - name: source
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: ['binance', 'simulator']
+
+      - name: close_price
+        data_tests:
+          - not_null
+
+      - name: vwap
+        data_tests:
+          - not_null
+
+      - name: trade_count
+        data_tests:
+          - not_null

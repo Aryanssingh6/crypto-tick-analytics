@@ -1,0 +1,23 @@
+services:
+
+  airflow:
+    image: crypto-airflow:2.10.5
+    build:
+      context: ./airflow
+      dockerfile: Dockerfile
+
+    environment:
+      DBT_POSTGRES_HOST: postgres
+      DBT_POSTGRES_PORT: "5432"
+      SILVER_PATH: /opt/project/data/silver
+      GOLD_PATH: /opt/project/data/gold
+
+    volumes:
+      - ./warehouse:/opt/project/warehouse
+      - ./quality:/opt/project/quality
+      - ./data:/opt/project/data:ro
+
+
+  streamlit:
+    volumes:
+      - ./quality/reports:/opt/project/quality/reports:ro

@@ -1,0 +1,5 @@
+confluent-kafka==2.6.1
+websocket-client==1.8.0
+python-dotenv==1.0.1
+pydantic==2.10.4
+certifi==2025.11.12

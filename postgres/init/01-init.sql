@@ -1,0 +1,14 @@
+SELECT 'CREATE DATABASE airflow'
+WHERE NOT EXISTS (
+    SELECT 1 FROM pg_database
+    WHERE datname = 'airflow'
+)
+\gexec
+
+CREATE SCHEMA IF NOT EXISTS raw;
+CREATE SCHEMA IF NOT EXISTS staging;
+CREATE SCHEMA IF NOT EXISTS intermediate;
+CREATE SCHEMA IF NOT EXISTS marts;
+CREATE SCHEMA IF NOT EXISTS quality;
+
+SET timezone = 'UTC';
